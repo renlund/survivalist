@@ -18,6 +18,7 @@
 \alias{surv_search_string}
 \alias{create_stab}
 \alias{extract_stab_from_names}
+\alias{extract_stab}
 \alias{stab2vtab}
 \alias{combine_vs_tab}
 \alias{slist2stab}
@@ -54,6 +55,8 @@ surv_search_string()
 create_stab(s)
 
 extract_stab_from_names(nm)
+
+extract_stab(x)
 
 stab2vtab(stab, group.name = NULL)
 
@@ -131,6 +134,9 @@ of s as labels if such exist.
 
 extract_stab_from_names: extract all candidate surv-components from
 'nm' (typically the variable names)
+
+extract_stab: extract all candidate surv-components from the names
+of data.frame and extract relevant labels if possible
 
 stab2vtab: convert survival table to variable table
 

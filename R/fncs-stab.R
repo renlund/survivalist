@@ -210,6 +210,20 @@ extract_stab_from_names <- function(nm){
 }
 
 #' @rdname stab-fncs
+#' @details extract_stab: extract all candidate surv-components from the names
+#'     of data.frame and extract relevant labels if possible
+#' @export
+extract_stab <- function(x){
+    st <- extract_stab_from_names(names(x))
+    for(t in st$event){
+        if(!is.null(l <- attr(x[[t]], "label"))){
+            st$label[st$event == t] <- l
+        }
+    }
+    st
+}
+
+#' @rdname stab-fncs
 #' @details stab2vtab: convert survival table to variable table
 #' @export
 stab2vtab <- function(stab, group.name = NULL){
